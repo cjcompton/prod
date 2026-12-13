@@ -44,13 +44,13 @@ const SquareNote = () => {
           PROD
         </button>
         <p className="px-2 static inline content-center">{">"}</p>
-        <p className="static inline">Day #{squareId + 1}</p>
+        <p className="static inline">Day #{squareId}</p>
       </div>
 
       {/* Page content */}
       <div className="w-full h-full">
         <div className="flex items-start justify-center">
-          <h1 className="text-2xl">Day #{squareId + 1}</h1>
+          <h1 className="text-2xl">Day #{squareId}</h1>
         </div>
 
         {/* Daily List */}
