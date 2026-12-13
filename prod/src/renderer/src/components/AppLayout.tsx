@@ -1,5 +1,5 @@
 import React from "react";
-import Squares from "./Squares";
+import Squares from "./Square/Squares";
 
 const MainPage = () => {
     return(

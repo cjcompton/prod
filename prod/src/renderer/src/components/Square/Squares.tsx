@@ -1,6 +1,9 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
+// needs to be refactored: make it so that my Array.from is of <SquareCell key={index} index={index} onClick={openPageIndex} />
+// instead of what it currently is
+
 const Squares = ({numSquares}) => {
     let navigate = useNavigate();
 

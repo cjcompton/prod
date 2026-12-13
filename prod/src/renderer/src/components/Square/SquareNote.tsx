@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import CheckList from "./CheckList";
 
-const CHECKBOX_COUNT = 3;
+const DAILY_COUNT = 3;
+//const ULTIMATE_COUNT = 3;
+//this can get implemented but I think it should be in a seperate thing thats imported here
 
 const SquareNote = () => {
   const { squareId } = useParams();
@@ -9,19 +12,22 @@ const SquareNote = () => {
 
   const storageKey = `squareNote-${squareId}`;
 
-  // Load from localStorage initially
+  // Load from localStorage initially using the storageKey
+  // If no data exists, initialize with an array of false values
   const [checks, setChecks] = useState(() => {
     const saved = localStorage.getItem(storageKey);
-    return saved ? JSON.parse(saved) : Array(CHECKBOX_COUNT).fill(false);
+    return saved ? JSON.parse(saved) : Array(DAILY_COUNT).fill(false);
   });
 
   // Save to localStorage whenever `checks` changes
+  // this runs anytime theres a change in `checks`, `squareId`, or `storageKey`
   useEffect(() => {
     if (squareId) {
       localStorage.setItem(storageKey, JSON.stringify(checks));
     }
   }, [checks, squareId, storageKey]);
 
+  // Function to handle checkbox changes
   const handleCheck = (index) => {
     setChecks((prev) => {
       const updated = [...prev];
@@ -47,20 +53,19 @@ const SquareNote = () => {
           <h1 className="text-2xl">Day #{squareId}</h1>
         </div>
 
-        {/* Checkbox List */}
-        <div className="p-6 flex flex-col">
-          {checks.map((checked, index) => (
-            <div key={index} className="flex items-center mb-2">
-              <label className="px-2">{`Test #${index + 1}`}</label>
-              <input
-                type="checkbox"
-                className="accent-black"
-                checked={checked}
-                onChange={() => handleCheck(index)}
-              />
-            </div>
-          ))}
-        </div>
+        {/* Daily List */}
+        <CheckList 
+          count={DAILY_COUNT}
+          values={checks}
+          onChange={handleCheck}
+        />
+
+        {/* Ultimate List */}
+        {/* <CheckList 
+          count={DAILY_COUNT}
+          values={checks}
+          onChange={handleCheck}
+        /> */}
       </div>
     </div>
   );
