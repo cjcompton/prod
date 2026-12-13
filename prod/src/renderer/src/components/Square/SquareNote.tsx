@@ -39,18 +39,18 @@ const SquareNote = () => {
   return (
     <div>
       {/* Header */}
-      <div className="pl-24 py-2 static">
-        <button className="static inline" onClick={() => navigate("/")}>
+      <div className="drag pl-24 py-2 static">
+        <button className="no-drag static inline" onClick={() => navigate("/")}>
           PROD
         </button>
         <p className="px-2 static inline content-center">{">"}</p>
-        <p className="static inline">Day #{squareId}</p>
+        <p className="static inline">Day #{squareId + 1}</p>
       </div>
 
       {/* Page content */}
       <div className="w-full h-full">
         <div className="flex items-start justify-center">
-          <h1 className="text-2xl">Day #{squareId}</h1>
+          <h1 className="text-2xl">Day #{squareId + 1}</h1>
         </div>
 
         {/* Daily List */}

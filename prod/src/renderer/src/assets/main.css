@@ -16,3 +16,14 @@
         @apply overflow-hidden;
     }
 }
+
+/* The window has no native frame, so these mark which areas move it when dragged.
+   Anything clickable inside a .drag area needs .no-drag, or it won't receive clicks. */
+@layer utilities {
+    .drag {
+        -webkit-app-region: drag;
+    }
+    .no-drag {
+        -webkit-app-region: no-drag;
+    }
+}
